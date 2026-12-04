@@ -11,6 +11,16 @@ const forecast = [
   "The coin you bought is a group chat.",
 ].join(" ");
 
+// Gate guard: keep the horoscope inside the contest's word budget.
+// A forecast that rambles stops sounding like a horoscope anyway.
+function assertWordBudget(text: string, maxWords: number): void {
+  const words = text.split(/\s+/).filter((w) => w.length > 0);
+  if (words.length > maxWords) {
+    throw new Error(`horoscope has ${words.length} words, gate allows ${maxWords}`);
+  }
+}
+assertWordBudget(forecast, 20);
+
 const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(destination, { recursive: true });
 writeFileSync(join(destination, "entry.txt"), `${forecast}\n`, "utf8");
